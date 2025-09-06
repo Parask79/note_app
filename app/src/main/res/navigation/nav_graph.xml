@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.example.studentnotesapplication.ui.fragment.SplashFragment"
+        android:label="Splash"
+        tools:layout="@layout/fragment_splash" />
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.studentnotesapplication.ui.fragment.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login" />
+
+    <fragment
+        android:id="@+id/studentHomeFragment"
+        android:name="com.example.studentnotesapplication.ui.fragment.student.StudentHomeFragment"
+        android:label="Student Home"
+        tools:layout="@layout/fragment_student_home">
+        <action
+            android:id="@+id/action_studentHomeFragment_to_addNoteFragment"
+            app:destination="@id/addNoteFragment" />
+        <action
+            android:id="@+id/action_studentHomeFragment_to_viewNoteFragment"
+            app:destination="@id/viewNoteFragment" />
+        <action
+            android:id="@+id/action_studentHomeFragment_to_teacherListFragment"
+            app:destination="@id/teacherListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/teacherHomeFragment"
+        android:name="com.example.studentnotesapplication.ui.fragment.teacher.TeacherHomeFragment"
+        android:label="Teacher Home"
+        tools:layout="@layout/fragment_teacher_home">
+        <action
+            android:id="@+id/action_teacherHomeFragment_to_viewNoteFragment"
+            app:destination="@id/viewNoteFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addNoteFragment"
+        android:name="com.example.studentnotesapplication.ui.fragment.AddNoteFragment"
+        android:label="Add Note"
+        tools:layout="@layout/fragment_add_note">
+        <argument
+            android:name="studentId"
+            app:argType="integer" />
+        <argument
+            android:name="teacherId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/viewNoteFragment"
+        android:name="com.example.studentnotesapplication.ui.fragment.ViewNoteFragment"
+        android:label="View Note"
+        tools:layout="@layout/fragment_view_note">
+        <argument
+            android:name="noteId"
+            app:argType="integer" />
+        <argument
+            android:name="isTeacherView"
+            app:argType="boolean" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/teacherListFragment"
+        android:name="com.example.studentnotesapplication.ui.fragment.TeacherListFragment"
+        android:label="Teachers"
+        tools:layout="@layout/fragment_teacher_list" />
+
+</navigation>
